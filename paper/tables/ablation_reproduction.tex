@@ -1,17 +1,17 @@
 \begin{table}[t]
 \centering
 \small
-\begin{tabular}{lrrrrr}
+\begin{tabular}{lrr}
 \toprule
-Method & mAA & Clusterness & Score & $\Delta$ Score vs Full & Runtime (s) \\
+Configuration & ETs & stairs \\
 \midrule
-Repro-full & 1.11 & 50.00 & 2.17 & 0.00 & 378.22 \\
-Repro-no\_dino\_filtering & 3.33 & 50.00 & 6.25 & +4.08 & 297.84 \\
-Repro-no\_dbscan & 3.33 & 50.00 & 6.25 & +4.08 & 152.46 \\
-Repro-no\_multires & 2.22 & 68.18 & 4.30 & +2.13 & 21.44 \\
-Repro-no\_ransac & 2.78 & 50.00 & 5.26 & +3.09 & 196.18 \\
+Full reproduction & 44.62 & 2.17 \\
+Without DINOv2 retrieval & -- & -- \\
+Without DBSCAN & 20.98 & 4.26 \\
+Without multi-resolution matching & 47.72 & 0.00 \\
+Without RANSAC & 43.70 & 8.16 \\
 \bottomrule
 \end{tabular}
-\caption{Ablation of the reproduced pipeline on the challenging \texttt{stairs} dataset.}
+\caption{Final score (\%) for the reproduction ablation on two training datasets. The run without DINOv2 retrieval failed in the archived experiment.}
 \label{tab:abl_repro}
 \end{table}

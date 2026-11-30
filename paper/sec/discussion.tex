@@ -1,11 +1,11 @@
 \section{Discussion}
 \label{sec:discussion}
 \paragraph{Empirical Analysis of Benchmark Runs.}
-Our systematic experiments across 35 configurations illuminate key dynamics of multi-scene reconstruction under the official IMC metric.
-On the two common datasets (\texttt{ETs} and \texttt{stairs}), the baseline achieves 84.04\% clusterness but only 15.66\% mAA (final score 23.78\%).
-In contrast, the reproduced 9th-place pipeline (\texttt{Repro-full}) sharply improves camera-center accuracy to 22.67\% mAA (+7.01\%), but suffers catastrophic degradation in clusterness to 47.62\% (-36.42\%), yielding a final score of 23.45\%.
+The recorded training runs illustrate trade-offs between camera-center accuracy and scene assignment.
+On the two common datasets (\texttt{ETs} and \texttt{stairs}), the baseline achieves 72.37\% clusterness but only 17.18\% mAA (final score 25.92\%).
+In contrast, the reproduced 9th-place pipeline (\texttt{Repro-full}) sharply improves camera-center accuracy to 23.63\% mAA (+6.45\%), but suffers catastrophic degradation in clusterness to 46.59\% (-25.78\%), yielding a final score of 23.40\%.
 Cross-scene visual similarities create spurious feature matches that bridge disjoint scenes into single monolithic reconstructions, severely penalizing the harmonic mean.
-Our proposed modular scene clustering (\textbf{E5}) resolves this trade-off, achieving the highest overall score of \textbf{32.21\%} on the common benchmark (+8.43\% over baseline, +8.76\% over reproduction) and \textbf{51.32\%} across the complete 4-dataset suite (+7.98\% over E1).
+Our proposed modular scene clustering (\textbf{E5}) resolves this trade-off, achieving the highest overall score of \textbf{32.21\%} on the common benchmark (+6.29\% over baseline, +8.81\% over reproduction) and \textbf{51.32\%} across the complete 4-dataset suite (+7.98\% over E1).
 
 \paragraph{The Harmonic Mean Dilemma.}
 The IMC evaluation metric couples pose accuracy and scene separation via the harmonic mean: $H = 2 \cdot (\text{mAA} \cdot C) / (\text{mAA} + C)$.
@@ -15,6 +15,6 @@ The reproduced 9th-place architecture prioritizes exhaustive keypoint recall via
 
 \paragraph{Failure Mode \& Negative Ablation Analysis.}
 Our ablation study highlights critical insights regarding hard geometric gating versus soft community clustering:
-(1) \emph{Repetitive structures (\texttt{stairs}):} Repetitive elements (stair treads, banisters) generate degenerate two-view homographies and self-consistent cycle graphs that satisfy two-view epipolar geometry despite global inconsistency. On \texttt{stairs}, baseline and reproduction achieve low scores (1.10\% and 2.17\%).
+(1) \emph{Repetitive structures (\texttt{stairs}):} Repetitive elements (stair treads, banisters) generate degenerate two-view homographies and self-consistent cycle graphs that satisfy two-view epipolar geometry despite global inconsistency. On \texttt{stairs}, baseline and reproduction achieve low scores (3.23\% and 2.17\%).
 (2) \emph{Over-pruning in E3 and E4:} While geometry-aware filtering (E3, -1.47\%) and 3-cycle consistency (E4, -0.16\%) suppress outlier edges in clean scenes, they penalize narrow-baseline or low-parallax pairs on difficult geometry. In \texttt{stairs}, E2, E4, and E6 prune essential spanning edges, yielding zero camera-center mAA despite registering cameras.
 In contrast, \textbf{E5\_scene\_clustering} avoids destructive edge deletion; by partitioning the global similarity graph into modular communities and running independent reconstructions per cluster, it attains 85.05\% mean clustering accuracy across the four recorded datasets without breaking intra-scene connectivity.

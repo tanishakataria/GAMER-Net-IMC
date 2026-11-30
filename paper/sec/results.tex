@@ -1,19 +1,12 @@
 \section{Results and Comparisons}
 \label{sec:results}
-All numbers are produced by notebook 06 from the result files of notebooks 03 to 05 and are measured on \emph{training} data with the official metric; they are not leaderboard scores. Methods are compared on the \NumCommonDatasets{} dataset(s) that all of them evaluated: \CommonDatasets{}.
+The tables use the archived CSVs from notebooks 03 to 05 and summarize measurements on \emph{training} data with the official metric; they are not leaderboard scores. The archived output of notebook 06 includes a different baseline and reproduction run. The CSVs accompany the project and provide the per-dataset data used here. Methods are compared on the \NumCommonDatasets{} dataset(s) that all of them evaluated: \CommonDatasets{}.
 
 \input{tables/main_results}
 \input{tables/per_dataset_scores}
 
 \paragraph{Empirical Findings.}
 \input{generated_findings}
-
-\begin{figure}[t]
-\centering
-\IfFileExists{figures/fig_main_comparison.pdf}{\includegraphics[width=\linewidth]{figures/fig_main_comparison.pdf}}{\fbox{run notebook 06}}
-\caption{Mean mAA, clustering score and final score of all methods.}
-\label{fig:main}
-\end{figure}
 
 \begin{figure}[t]
 \centering
