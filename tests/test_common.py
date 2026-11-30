@@ -1,11 +1,14 @@
-import numpy as np, pandas as pd, cv2, sys, shutil, h5py
+import numpy as np, pandas as pd, cv2, sys, h5py
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from PIL import Image
 sys.path.insert(0,str(__import__('pathlib').Path(__file__).resolve().parent.parent/'src'/'imc'))
 import imc_common as C
 
 rng=np.random.default_rng(0)
-root=Path('/tmp/imc_syn'); shutil.rmtree(root,ignore_errors=True); (root/'imgs').mkdir(parents=True)
+temporary = TemporaryDirectory(prefix="imc-synthetic-")
+root = Path(temporary.name)
+(root / "imgs").mkdir()
 W,H,f=640,480,500.
 K=np.array([[f,0,W/2],[0,f,H/2],[0,0,1]])
 def look_at(c,target):
@@ -47,7 +50,7 @@ print('models',{k:v.num_reg_images() for k,v in models.items()})
 pred=C.models_to_predictions(models,names)
 df=C.predictions_to_dataframe('syn',names,pred)
 print(df.scene.value_counts())
-for r in df[df.scene!='outliers'].head(2).itertuples(): 
+for r in df[df.scene!='outliers'].head(2).itertuples():
     R=np.array([float(x) for x in r.rotation_matrix.split(';')]).reshape(3,3); print(r.image,np.round(R@R.T,3).tolist()[0])
 # hloc-style h5 roundtrip
 with h5py.File(root/'f.h5','w') as f:
