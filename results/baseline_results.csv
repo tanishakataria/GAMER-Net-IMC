@@ -1,0 +1,3 @@
+method,dataset,images,registered,clusters,mAA,clusterness,score,t_total_s,gpu_peak_mb
+baseline_aliked_lightglue_exhaustive,ETs,22,19,2,32.69,94.74,48.61,24.21,480.8
+baseline_aliked_lightglue_exhaustive,stairs,51,33,5,1.67,50.0,3.23,85.46,1314.0

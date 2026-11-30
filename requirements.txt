@@ -1,0 +1,16 @@
+numpy
+pandas
+scipy
+scikit-learn
+networkx>=3.0
+opencv-python
+matplotlib
+pillow
+h5py
+tqdm
+torch
+torchvision
+kornia
+transformers
+pycolmap==3.13.0
+lightglue @ git+https://github.com/cvg/LightGlue.git

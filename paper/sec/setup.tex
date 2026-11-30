@@ -1,0 +1,30 @@
+\section{Experimental Setup}
+\label{sec:setup}
+\paragraph{Hardware and software.}
+All runs use Kaggle notebooks with one NVIDIA Tesla T4 GPU, Python 3.13, PyTorch 2.11 and pycolmap 3.13.0. Matching uses the LightGlue implementation with ALIKED weights; global descriptors use \texttt{facebook/dinov2-base}.
+
+\paragraph{Protocol.}
+Every experiment of Sec.~\ref{sec:method} runs on the same cached LightGlue matches, so differences come from the changed module only. Datasets are processed smallest first, results are written after each dataset, and GPU memory is released between datasets. Runtime and the peak GPU allocation are recorded per dataset. COLMAP's minimum model size is set to three images because its default of ten silently discards small scenes.
+
+\paragraph{Hyperparameters.}
+Table~\ref{tab:hparams} lists the values used. They are defaults chosen before the final experiments and were not tuned on held-out data.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{ll}
+\toprule
+Module & Values\\
+\midrule
+Pairs (E1) & $k_{\min}{=}10$, $k_{\max}{=}40$, sim.\ $0.5$\\
+M1 & $z{=}1$, $\tau_{\mathrm{floor}}{=}0.3$, $k_{\min}{=}5$, $k_{\max}{=}40$, $m{=}3$\\
+Resolutions & 840, 1280, 2048 px; 4096 keypoints\\
+DBSCAN & $\varepsilon{=}0.04\max(W,H)$, 5 points\\
+RANSAC (E1) & MAGSAC, 1.5 px\\
+M2 & $\kappa{=}0.0015$, $t_{\min}{=}1$ px, $s_{\min}{=}0.1$\\
+M3 & $t_c{=}2$ px, $\tau_c{=}0.25$, $\lambda{=}0.7$\\
+M4 & $\gamma{=}1$, $s^{\mathrm{node}}_{\min}{=}3$, min.\ 3 images\\
+\bottomrule
+\end{tabular}
+\caption{Hyperparameters.}
+\label{tab:hparams}
+\end{table}

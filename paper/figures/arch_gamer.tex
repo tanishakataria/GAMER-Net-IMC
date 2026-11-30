@@ -1,0 +1,18 @@
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, minimum height=9mm, minimum width=19mm, align=center, font=\scriptsize, fill=white},
+  mod/.style={box, dashed, thick, fill=black!10},
+  arr/.style={-{Stealth[length=2mm]}, thick},
+  node distance=4.5mm]
+\node[box] (img) {Images};
+\node[mod, right=of img] (m1) {M1 adaptive\\pair selection};
+\node[box, right=of m1] (lg) {ALIKED +\\LightGlue};
+\node[box, right=of lg] (db) {DBSCAN};
+\node[mod, right=of db] (m2) {M2 geometry-\\aware filter};
+\node[mod, right=of m2] (m3) {M3 cycle\\consistency};
+\node[mod, right=of m3] (m4) {M4 weighted\\scene clusters};
+\node[box, right=of m4] (col) {COLMAP\\per cluster};
+\node[box, right=of col] (out) {Clusters\\+ poses};
+\draw[arr] (img)--(m1); \draw[arr] (m1)--(lg); \draw[arr] (lg)--(db); \draw[arr] (db)--(m2);
+\draw[arr] (m2)--(m3); \draw[arr] (m3)--(m4); \draw[arr] (m4)--(col); \draw[arr] (col)--(out);
+\draw[arr, dotted] (m2.north) to[bend left=25] node[above, font=\tiny]{verified pairs} (m1.north);
+\end{tikzpicture}

@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Method & ETs & stairs & haiper & church & Mean (4-ds) \\
+\midrule
+Baseline (ALIKED+LightGlue) & 46.45 & 1.10 & -- & -- & 23.78$^*$ \\
+Repro-full & 44.73 & 2.17 & -- & -- & 23.45$^*$ \\
+E1\_reproduction & 36.81 & 5.26 & 63.98 & 67.30 & 43.34 \\
+E2\_adaptive\_pairs & 62.13 & 0.00 & 63.71 & 69.16 & 48.75 \\
+E3\_geometry\_filter & 35.40 & 4.26 & 65.06 & 62.75 & 41.87 \\
+E4\_cycle\_filter & 41.58 & 0.00 & 64.79 & 66.35 & 43.18 \\
+E5\_scene\_clustering & 60.16 & 4.27 & 81.19 & 59.65 & \textbf{51.32} \\
+E6\_gamer\_net & 63.84 & 0.00 & 63.64 & 55.30 & 45.70 \\
+\bottomrule
+\end{tabular}
+\caption{Final score (\%) breakdown across all evaluated competition datasets. ($^*$Indicates mean over the two common benchmark datasets \texttt{ETs} and \texttt{stairs}).}
+\label{tab:per_dataset}
+\end{table}

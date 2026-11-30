@@ -1,0 +1,25 @@
+\section{Proposed Methodology: \gamer{}}
+\label{sec:method}
+\gamer{} keeps the matcher and COLMAP unchanged and acts on pairs, edges and the graph (Fig.~\ref{fig:gamer_arch}). The motivation comes from our first runs: the reproduced pipeline registered every image of a two-scene dataset including its outliers in one reconstruction, and \texttt{stairs} (repeated structure) stayed near zero mAA. Both point to wrong or ambiguous relations in the graph, not to missing correspondences.
+
+\paragraph{M1: adaptive pair selection.}
+A fixed neighbour count or threshold cannot suit both a 22-image and a 200-image dataset. For each image we use a threshold from its own similarity distribution and then add two-hop candidates from the verified graph (Sec.~\ref{sec:math}).
+
+\paragraph{M2: geometry-aware match filtering.}
+The RANSAC threshold scales with the image size instead of a fixed number of pixels, and matches with a low LightGlue score are dropped before the fit. The fitted fundamental matrix is kept for later checks.
+
+\paragraph{M3: cycle-consistency filtering.}
+For an edge $(i,j)$, every third image $k$ connected to both gives a chain $i\to k\to j$ of matched keypoints. If these chained correspondences contradict the direct pair geometry for every available $k$, the edge is removed.
+
+\paragraph{M4: geometry-weighted scene clustering.}
+Edge weights combine inlier count and cycle support. Louvain communities of the weighted graph~\cite{blondel2008louvain} are candidate scenes; weakly attached images become outliers; COLMAP runs once per community and every resulting model is a cluster.
+
+\paragraph{Experiments.}
+E1 is the reproduction; E2 to E5 switch on M1 to M4 one at a time; E6 uses all four.
+
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{\input{figures/arch_gamer}}
+\caption{\gamer{}. Dashed boxes are the four proposed modules. Matching, DBSCAN and COLMAP are the same code as in the baseline.}
+\label{fig:gamer_arch}
+\end{figure*}

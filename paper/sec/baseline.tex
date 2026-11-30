@@ -1,0 +1,21 @@
+\section{Baseline Methodology}
+\label{sec:baseline}
+We evaluate two reference systems, both written as Kaggle notebooks and run on a Tesla T4 GPU.
+
+\paragraph{Simple baseline.}
+Exhaustive pairs, ALIKED and LightGlue through HLOC~\cite{sarlin2019coarse} at a long-side resolution of 1024 px, COLMAP geometric verification and incremental mapping. Every COLMAP reconstruction with at least three images becomes one cluster; all other images are outliers.
+
+\paragraph{Reproduction of the 9th-place pipeline.}
+Figure~\ref{fig:baseline_arch} shows the stages, following the published solution~\cite{ymgaq2025ninth} as summarised in the project brief:
+(1) a DINOv2 CLS embedding per image; (2) pair selection from cosine similarity (each image keeps its $k_{\min}$ nearest neighbours and any neighbour above a similarity threshold, at most $k_{\max}$); (3) ALIKED keypoints (up to 4096) at 840, 1280 and 2048 px; (4) LightGlue matching at every resolution, merged in original pixel coordinates; (5) DBSCAN on the matched keypoints of each image, keeping matches whose endpoints both lie in dense regions; (6) MAGSAC fundamental-matrix filtering at 1.5 px~\cite{barath2020magsacpp}; (7) COLMAP verification and incremental mapping, one cluster per reconstruction; (8) the official metric.
+
+\paragraph{Detailed Implementation Parameters \& Fidelity.}
+We aligned our reproduction hyperparameters with the documented 9th-place solution:
+DINOv2 backbone is instantiated using \texttt{dinov2-base} (ViT-B/14) at an input size of $336\times 336$ px; image retrieval uses cosine distance retaining $k_{\min}=10$ to $k_{\max}=40$ candidate neighbors above similarity threshold $\tau_{\text{sim}}=0.5$; multi-scale feature extraction deploys ALIKED-N16 up to $N_{\text{max}}=4096$ keypoints across scales $\{840, 1280, 2048\}$ px matched via LightGlue; spatial noise suppression uses DBSCAN ($\varepsilon = 0.04 \times \max(W, H)$, $\text{min\_samples}=5$); geometric pre-filtering uses OpenCV USAC\_MAGSAC ($t_{\text{err}} = 1.5$ px, confidence $0.999$, with fallback to RANSAC if degenerate); and PyCOLMAP incremental mapper utilizes $\text{min\_model\_size}=3$ to avoid dropping valid small scene clusters. This is a partial reproduction. It merges whole-image matches across scales and uses DBSCAN to retain dense points. The published system uses density-guided regions for higher-resolution rematching.
+
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{\input{figures/arch_baseline}}
+\caption{Reproduced baseline pipeline. Boxes shaded grey are the stages that \gamer{} modifies or replaces (Fig.~\ref{fig:gamer_arch}).}
+\label{fig:baseline_arch}
+\end{figure*}

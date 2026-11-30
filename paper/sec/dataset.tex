@@ -1,0 +1,14 @@
+\section{Dataset Description}
+\label{sec:dataset}
+We use the IMC 2025 training data~\cite{imc2025kaggle}: 1945 PNG images in 13 datasets and 30 scenes, of which 122 images (6.3\%) are labelled outliers and carry no pose. Images are RGB, with 1160 landscape, 741 portrait and 44 square images; sizes vary widely (566 distinct resolutions, 0.02 to 24.4 megapixels, mean 1.7). Datasets range from 22 (\texttt{ETs}) to 225 images. Outliers appear in four datasets (\texttt{ETs}, \texttt{imc2024\_lizard\_pond}, \texttt{imc2023\_heritage}, \texttt{imc2024\_dioscuri\_baalshamin}), with 13.6\% to 29.2\% of their images being outliers.
+
+Ground-truth poses are valid rotations for all 1823 scene images. For same-scene image pairs the median angle between optical axes is $27.9^{\circ}$ and 20.6\% of pairs differ by more than $90^{\circ}$ (Fig.~\ref{fig:eda}), so large viewpoint changes are common.
+
+The visible test folders contain only \texttt{ETs} and \texttt{stairs}, and their images are byte-identical to the training images of the same name; scoring them locally is therefore not a held-out evaluation. The other test datasets are only scored by Kaggle.
+
+\begin{figure}[t]
+\centering
+\IfFileExists{figures/fig_viewpoint_change.png}{\includegraphics[width=0.9\linewidth]{figures/fig_viewpoint_change.png}}{\fbox{figure missing}}
+\caption{Angle between optical axes for same-scene image pairs in the training data.}
+\label{fig:eda}
+\end{figure}

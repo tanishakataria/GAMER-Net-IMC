@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Experiment & mAA & Clusterness & Score & $\Delta$ Score vs E1 \\
+\midrule
+E1\_reproduction & 37.66 & 63.91 & 43.34 & 0.00 \\
+E2\_adaptive\_pairs & 40.72 & 80.54 & 48.75 & +5.41 \\
+E3\_geometry\_filter & 36.34 & 63.80 & 41.87 & -1.47 \\
+E4\_cycle\_filter & 38.55 & 64.69 & 43.18 & -0.16 \\
+E5\_scene\_clustering & 39.80 & 85.05 & 51.32 & +7.98 \\
+E6\_gamer\_net & 33.24 & 93.20 & 45.70 & +2.36 \\
+\bottomrule
+\end{tabular}
+\caption{GAMER-Net ablation experiments across 4 multi-scene datasets (\texttt{ETs}, \texttt{stairs}, \texttt{imc2023\_haiper}, \texttt{church}). Each row modifies one modular component relative to E1; E6 evaluates the joint combination.}
+\label{tab:abl_gamer}
+\end{table}

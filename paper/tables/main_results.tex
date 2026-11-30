@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Method & mAA & Clusterness & Score & Runtime (s) & GPU peak (MB) \\
+\midrule
+Baseline (ALIKED+LightGlue) & 15.66 & 84.04 & 23.78 & 50.35 & 1314.00 \\
+Repro-full & 22.67 & 47.62 & 23.45 & 258.85 & 6798.70 \\
+E1\_reproduction & 17.74 & 46.06 & 21.04 & 293.09 & 6799.00 \\
+E2\_adaptive\_pairs & 23.08 & 79.32 & 31.06 & 48.48 & 5610.80 \\
+E3\_geometry\_filter & 16.50 & 45.84 & 19.83 & 119.78 & 388.50 \\
+E4\_cycle\_filter & 19.23 & 47.62 & 20.79 & 148.58 & 388.50 \\
+E5\_scene\_clustering & 24.18 & 70.10 & 32.21 & 69.16 & 388.50 \\
+E6\_gamer\_net & 24.04 & 86.39 & 31.92 & 39.68 & 388.50 \\
+\bottomrule
+\end{tabular}
+\caption{Mean mAA, clusterness and final score (\%) over 2 common training datasets (\texttt{ETs}, \texttt{stairs}). Runtime is the mean per dataset; GPU peak is the maximum allocated memory.}
+\label{tab:main}
+\end{table}

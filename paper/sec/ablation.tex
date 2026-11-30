@@ -1,0 +1,16 @@
+\section{Ablation Studies}
+\label{sec:ablation}
+\paragraph{Reproduced pipeline.}
+Each row of Table~\ref{tab:abl_repro} removes one component of the reproduction (DINOv2 filtering, DBSCAN, multi-resolution matching, RANSAC filtering).
+\input{tables/ablation_reproduction}
+
+\paragraph{\gamer{} modules.}
+Table~\ref{tab:abl_gamer} switches on one module at a time (E2 to E5), then all (E6); leave-one-out rows appear when they were run.
+\input{tables/ablation_gamer}
+
+\begin{figure}[t]
+\centering
+\IfFileExists{figures/fig_gamer_ablation.pdf}{\includegraphics[width=\linewidth]{figures/fig_gamer_ablation.pdf}}{\fbox{run notebook 06 after notebook 05}}
+\caption{Change in mean score relative to E1.}
+\label{fig:abl}
+\end{figure}

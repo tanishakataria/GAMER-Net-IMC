@@ -1,0 +1,16 @@
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, minimum height=9mm, minimum width=19mm, align=center, font=\scriptsize, fill=white},
+  hl/.style={box, fill=black!12},
+  arr/.style={-{Stealth[length=2mm]}, thick},
+  node distance=4.5mm]
+\node[box] (img) {Images};
+\node[hl, right=of img] (pair) {DINOv2\\pair selection};
+\node[box, right=of pair] (feat) {ALIKED\\840/1280/2048};
+\node[box, right=of feat] (lg) {LightGlue\\matching};
+\node[box, right=of lg] (db) {DBSCAN\\dense regions};
+\node[hl, right=of db] (ran) {MAGSAC\\1.5 px};
+\node[hl, right=of ran] (col) {COLMAP\\one model = one scene};
+\node[box, right=of col] (out) {Clusters\\+ poses};
+\draw[arr] (img)--(pair); \draw[arr] (pair)--(feat); \draw[arr] (feat)--(lg);
+\draw[arr] (lg)--(db); \draw[arr] (db)--(ran); \draw[arr] (ran)--(col); \draw[arr] (col)--(out);
+\end{tikzpicture}

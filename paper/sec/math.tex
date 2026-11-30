@@ -1,0 +1,36 @@
+\section{Mathematical Formulation}
+\label{sec:math}
+Let $f_i$ be the L2-normalised DINOv2 embedding of image $i$ and $s_{ij}=f_i^{\top}f_j$.
+
+\paragraph{M1 adaptive pairs.}
+With $\mu_i$ and $\sigma_i$ the mean and standard deviation of $\{s_{ij}\}_{j\neq i}$,
+\begin{equation}
+\tau_i=\max\bigl(\tau_{\mathrm{floor}},\ \mu_i+z\,\sigma_i\bigr),
+\end{equation}
+and the neighbour set $\mathcal{N}_i$ contains the $k_{\min}$ most similar images plus every $j$ with $s_{ij}\ge\tau_i$, capped at $k_{\max}$. The candidate set is $\bigcup_i\{(i,j):j\in\mathcal{N}_i\}$. After verification, nodes with few verified neighbours receive up to $m$ extra pairs chosen among neighbours of neighbours, ranked by $s_{ij}$.
+
+\paragraph{M2 geometry-aware filtering.}
+Let $F_{ij}$ be the fundamental matrix fitted by MAGSAC to the matches $\{(x,x')\}$ of a pair. The Sampson distance
+\begin{equation}
+d_S(x,x';F)=\frac{|x'^{\top}Fx|}{\sqrt{(Fx)_1^2+(Fx)_2^2+(F^{\top}x')_1^2+(F^{\top}x')_2^2}}
+\end{equation}
+measures epipolar consistency~\cite{hartley2004mvg}. The inlier threshold is $t_{ij}=\max\bigl(t_{\min},\ \kappa\max(W,H)\bigr)$ with $W,H$ the larger image size of the pair, and only matches with LightGlue score $\ge s_{\min}$ enter the fit. Let $n_{ij}$ be the final inlier count.
+
+\paragraph{M3 cycle consistency.}
+For an edge $(i,j)$ and a common neighbour $k$, let $\mathcal{T}_{ijk}$ be the set of triples $(p,q,r)$ of keypoints with $p\leftrightarrow q$ in pair $(i,k)$ and $q\leftrightarrow r$ in pair $(k,j)$. A triple is supported if $r$ equals the direct match of $p$ in pair $(i,j)$ or $d_S(p,r;F_{ij})<t_c$. Define
+\begin{equation}
+c_{ij}=\max_{k:\,|\mathcal{T}_{ijk}|\ge 8}\ \frac{|\{\text{supported triples in }\mathcal{T}_{ijk}\}|}{|\mathcal{T}_{ijk}|}.
+\end{equation}
+This applies the idea of checking loops in the view graph~\cite{zach2010loop} to keypoint tracks instead of chained relative poses. An edge with $c_{ij}<\tau_c$ is removed; an edge with no usable triangle keeps the factor $\lambda<1$.
+
+\paragraph{Edge weight.}
+\begin{equation}
+w_{ij}=\log(1+n_{ij})\cdot\begin{cases}c_{ij}&\text{if evidence exists}\\ \lambda&\text{otherwise.}\end{cases}
+\end{equation}
+
+\paragraph{M4 scene clustering.}
+Louvain maximises the modularity
+\begin{equation}
+Q=\frac{1}{2m}\sum_{i,j}\Bigl[w_{ij}-\gamma\,\frac{s_i s_j}{2m}\Bigr]\delta(c_i,c_j),
+\end{equation}
+where $s_i=\sum_j w_{ij}$, $m=\tfrac12\sum_{ij}w_{ij}$ and $\gamma$ is the resolution. Communities with fewer than three images, and images whose weight to their own community is below $s_{\min}^{\mathrm{node}}$, are outliers.

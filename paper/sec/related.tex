@@ -1,0 +1,13 @@
+\section{Related Work}
+\label{sec:related}
+\paragraph{Local features and matching.}
+ALIKED extracts keypoints and descriptors with deformable descriptor heads~\cite{zhao2023aliked}. LightGlue matches sparse features with an adaptive-depth transformer and is lighter than its predecessor SuperGlue~\cite{lindenberger2023lightglue,sarlin2020superglue}. Training matchers on internet videos improves cross-domain robustness~\cite{shen2024gim}, and MASt3R grounds matching in 3D~\cite{leroy2024mast3r}. We use ALIKED with LightGlue, the combination reported by many IMC solutions~\cite{gupta2024imcreview}.
+
+\paragraph{Retrieval for pair selection.}
+Global descriptors from self-supervised vision transformers such as DINOv2~\cite{oquab2024dinov2} select which image pairs to match. The hierarchical localisation pipeline popularised retrieval followed by local matching~\cite{sarlin2019coarse}. A fixed similarity threshold or neighbour count is the common choice; our adaptive rule instead depends on each image's similarity distribution.
+
+\paragraph{Robust geometry and reconstruction.}
+RANSAC~\cite{fischler1981ransac} and its marginalising variants such as MAGSAC++~\cite{barath2020magsacpp} remove wrong correspondences using the epipolar constraint of two views~\cite{hartley2004mvg}. COLMAP performs incremental SfM~\cite{schonberger2016sfm}. DBSCAN~\cite{ester1996dbscan} finds dense groups of points and is used by IMC solutions to focus on regions of interest.
+
+\paragraph{Wrong relations and scene structure.}
+Repeated structures create geometrically plausible but wrong image relations. Loop constraints check whether chained relations around cycles of the view graph are consistent~\cite{zach2010loop}; Doppelgangers learns to classify such pairs~\cite{cai2023doppelgangers}; learned SfM replaces the pipeline end to end~\cite{wang2024vggsfm}. Community detection such as the Louvain method~\cite{blondel2008louvain} partitions weighted graphs by modularity. Our modules combine a feature-track version of the loop check with modularity clustering of the verified-pair graph, and we have not found this exact combination in the literature we reviewed; we do not claim it is new beyond that limited search (see \texttt{docs/literature\_review.md}).

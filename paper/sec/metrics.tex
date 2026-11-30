@@ -1,0 +1,16 @@
+\section{Evaluation Metrics}
+\label{sec:metrics}
+\paragraph{mAA.}
+For each scene, the camera centres $c=-R^{\top}t$ of the registered images are aligned to the ground truth by the best similarity transform, found by a RANSAC-like search over triplets of corresponding centres~\cite{gupta2024imcreview}. A camera counts as registered at threshold $\theta$ if the aligned centre is closer than $\theta$ to the ground-truth centre; accuracy is averaged over the scene-specific thresholds in \texttt{train\_thresholds.csv}.
+
+\paragraph{Clustering score.}
+Each ground-truth scene is assigned the predicted cluster with the highest camera-center mAA, with clustering precision breaking ties. The clustering score sums scene-cluster intersections and divides by the sum of selected cluster sizes. A split can lower the camera-center mAA by reducing coverage. We use the official implementation.
+
+\paragraph{Final score.}
+For dataset $d$ with mAA $A_d$ and clustering score $C_d$,
+\begin{equation}
+S_d=\frac{2A_dC_d}{A_d+C_d},\qquad S=\frac{1}{|\mathcal{D}|}\sum_{d\in\mathcal{D}}S_d.
+\end{equation}
+In our validation of the scorer, the reported score equalled the mean of per-dataset harmonic means and not the harmonic mean of the averaged mAA and clustering columns. The scorer was also checked with a perfect prediction (100), an all-outlier prediction (0 mAA), merged scenes (high mAA, lower clustering) and noisy translations (lower mAA).
+
+Besides $S$ we report the number of registered images, the number of verified image pairs that are correct (both images in the same ground-truth scene), runtime and peak GPU memory.

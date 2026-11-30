@@ -1,0 +1,5 @@
+\section{Problem Formulation}
+\label{sec:problem}
+Let $\mathcal{I}=\{I_1,\dots,I_N\}$ be the images of one dataset. They come from an unknown number $K$ of scenes plus a set of outliers that belong to none. A solution outputs a partition $\mathcal{C}=\{C_1,\dots,C_M\}\cup\{C_{\mathrm{out}}\}$ of $\mathcal{I}$ and, for each image $I_i$ in a cluster $C_m$, a camera pose $(R_i,t_i)$ with $R_i\in SO(3)$ and $t_i\in\mathbb{R}^3$ in the world-to-camera convention, so that the camera centre is $c_i=-R_i^{\top}t_i$. Images in $C_{\mathrm{out}}$ get no pose.
+
+The pipeline estimates this in five steps: feature detection and description, matching, geometric verification, graph construction and reconstruction. We write $G=(V,E,w)$ for the view graph whose nodes are images and whose edges are verified pairs with weight $w_{ij}$. Both the baseline and \gamer{} build $G$; they differ in how pairs are chosen, how edges are filtered and weighted, and how $G$ is turned into clusters.

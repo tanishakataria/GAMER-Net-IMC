@@ -1,0 +1,25 @@
+# Reproduction of the 9th-place structure (notebook 04) = experiment E1 in notebook 05.
+# Values marked (verify) are our defaults, not copied from the original write-up.
+name: E1_reproduction
+pairs:
+  use_dino: true
+  dino_model: facebook/dinov2-base   # (verify)
+  dino_size: 336                     # (verify)
+  min_k: 10                          # (verify)
+  max_k: 40                          # (verify)
+  sim_threshold: 0.5                 # (verify)
+features:
+  extractor: ALIKED
+  resolutions: [840, 1280, 2048]
+  max_keypoints: 4096                # (verify)
+  detection_threshold: 0.01          # (verify)
+matching:
+  matcher: LightGlue
+filtering:
+  dbscan: {enabled: true, eps_frac: 0.04, min_samples: 5}   # (verify)
+  ransac: {method: MAGSAC, threshold_px: 1.5}               # (verify)
+  min_matches: 15
+  min_inliers: 15
+reconstruction:
+  engine: COLMAP (pycolmap 3.13.0)
+  min_model_size: 3

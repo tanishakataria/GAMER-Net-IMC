@@ -1,0 +1,10 @@
+\section{Limitations}
+\label{sec:limitations}
+\begin{itemize}
+\item Scores are on training data, on a limited number of datasets, from single runs; COLMAP is not fully deterministic, so differences of a few points are not significant.
+\item The numerical settings of the reproduction are not verified copies of the original solution (Sec.~\ref{sec:baseline}).
+\item Hyperparameters of \gamer{} were fixed once and not tuned; a tuning study could change the ranking.
+\item The visible test images equal the training images for \texttt{ETs} and \texttt{stairs}, so no held-out score is available locally.
+\item Novelty is limited to the combination of modules; the individual ideas exist in the literature and our literature search was not exhaustive.
+\item We did not implement the optional NVS-NAR-IQA image-quality experiment.
+\end{itemize}

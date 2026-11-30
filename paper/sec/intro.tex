@@ -1,0 +1,15 @@
+\section{Introduction}
+\label{sec:intro}
+Structure from Motion (SfM) recovers camera poses and scene geometry from images~\cite{schonberger2016sfm}. Photo collections in the wild are messier than the textbook case: they mix several scenes, contain images that belong to none of them, and include repeated structures and large viewpoint changes. A system must therefore decide \emph{which images belong together} before, or while, it estimates poses.
+
+The Image Matching Challenge (IMC) 2025 evaluates exactly this~\cite{imc2025kaggle}. A submission assigns every image to a scene cluster or to the outlier set and gives a rotation and translation for each registered image. The final score combines pose accuracy (mAA) and clustering quality as a harmonic mean, so a method with accurate poses but merged scenes is penalised.
+
+Strong IMC solutions follow a common recipe: global descriptors choose candidate pairs, learned local features and matchers produce correspondences, robust geometry removes wrong ones, and COLMAP reconstructs the scene~\cite{gupta2024imcreview,ymgaq2025ninth}. We found in our own runs that the weakest link of this recipe is not matching but the decision of which images form a scene: the reproduced pipeline placed all images of a dataset with two scenes and three outliers into a single reconstruction, which maximised registration but collapsed the clustering score.
+
+This project follows three steps required by the course: (1) \emph{reproduce} a published top-10 solution, (2) \emph{improve} it with techniques from the literature, and (3) \emph{evaluate} both with the official metric. Our contributions are:
+\begin{itemize}
+    \item a documented, modular reproduction of a DINOv2--ALIKED--LightGlue--DBSCAN--RANSAC--COLMAP pipeline, with the differences from the original write-up listed explicitly (Sec.~\ref{sec:baseline});
+    \item \gamer{}, a graph-level extension with four modules that target pair selection, match quality, wrong relations and scene partitioning (Sec.~\ref{sec:method});
+    \item an experimental protocol in which every module is switched on alone and in combination on identical cached matches, with all positive and negative results reported (Sec.~\ref{sec:results}).
+\end{itemize}
+We do not claim that the individual ideas are new; loop-based rejection of wrong relations is classical~\cite{zach2010loop}. Whether this particular combination improves the reproduced pipeline is what the experiments decide.

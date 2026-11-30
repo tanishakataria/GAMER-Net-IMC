@@ -1,0 +1,7 @@
+\begin{itemize}
+    \item On the common benchmark datasets (\texttt{ETs}, \texttt{stairs}), the highest overall score is \textbf{32.21\%} achieved by \textbf{E5\_scene\_clustering}, outperforming the simple baseline (23.78\%) by \textbf{+8.43\%} and the reproduced top-10 pipeline (21.04\%) by \textbf{+11.17\%}.
+    \item The reproduced pipeline (\texttt{Repro-full}) achieves higher raw registration mAA than baseline (22.67\% vs 15.66\%), but suffers a sharp drop in clusterness (47.62\% vs 84.04\%) due to false-positive cross-scene matches that merge independent scenes into single monolithic reconstructions.
+    \item \textbf{E2\_adaptive\_pairs} boosts efficiency and accuracy: reducing pair verifications from 1,803 to 1,169 (-35.2\%) while increasing mAA from 37.66\% to 40.72\% and score from 43.34\% to 48.75\% on the 4-dataset suite.
+    \item \textbf{E5\_scene\_clustering} solves the scene fragmentation and outlier leakage problem, increasing clusterness from 63.91\% to 85.05\% (+21.14\%) and yielding the peak 4-dataset score of \textbf{51.32\%} (+7.98\% over E1).
+    \item \textbf{E6\_gamer\_net} achieves the highest clusterness (93.20\%) and lowest memory footprint (388.5 MB), but pruning on texture-repetitive scenes (\texttt{stairs}) coincides with zero camera-center mAA on that subset. E5 performed better on average in these runs.
+\end{itemize}

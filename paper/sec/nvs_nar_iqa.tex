@@ -1,0 +1,28 @@
+\section{Bonus Evaluation: Non-Aligned Reference Image Quality Assessment (NVS-NAR-IQA)}
+\label{sec:nvs_nar}
+
+\paragraph{Motivation \& Context.}
+Novel View Synthesis (NVS) powered by Neural Radiance Fields (NeRF)~\cite{mildenhall2021nerf} and 3D Gaussian Splatting (3DGS)~\cite{kerbl20233d} has transformed multi-view scene representation.
+Evaluating synthesized views, however, presents a fundamental challenge: in real-world capture, novel camera trajectories rarely possess exact pixel-aligned ground truth.
+Standard Full-Reference (FR) metrics such as PSNR, SSIM, and LPIPS require strict pixel-level alignment; viewpoint shifts can confound their interpretation through parallax-induced pixel misalignment.
+Conversely, No-Reference (NR) metrics fail to penalize structural hallucination.
+To address this, the LIVE NVS-NAR-IQA benchmark~\cite{nvs_nar_iqa2024} introduces a rigorous database of NeRF and 3DGS syntheses paired with \emph{non-aligned reference images} and human pairwise preferences.
+
+\paragraph{Methodology: Geometry-Aware Correspondence as an NVS Quality Index.}
+We formulate the quality of a synthesized novel view $I_{\text{syn}}$ against a non-aligned reference $I_{\text{ref}}$ as a multi-view geometric consistency problem.
+Under genuine 3D surfaces, true scene features must obey epipolar geometry governed by fundamental matrix $\mathbf{F}$.
+NVS artifacts (e.g., floaters, geometric distortion, specular blurring, and multi-view inconsistency) directly disrupt local feature distinctiveness and violate two-view epipolar constraints.
+We propose using the \gamer{} correspondence pipeline to quantify geometric fidelity:
+\begin{equation}
+    \text{Q}_{\text{geom}}(I_{\text{syn}}, I_{\text{ref}}) = \alpha \cdot \text{IR}(I_{\text{syn}}, I_{\text{ref}}) + (1-\alpha) \cdot \exp\left(-\frac{\bar{d}_{\text{epi}}}{\sigma_d}\right),
+\end{equation}
+where $\text{IR} = |\mathcal{M}_{\text{inlier}}| / |\mathcal{M}_{\text{total}}|$ denotes the verified inlier ratio, and $\bar{d}_{\text{epi}}$ is the mean symmetric epipolar transfer error in pixels.
+
+\paragraph{Evaluation protocol.}
+Score both distorted views against the reference for each annotated triplet.
+Compare the direction of the score difference with the majority human preference.
+Report triplet accuracy separately for aligned and non-aligned references, document
+failed matches and tie handling, and tune $\alpha$ and $\sigma_d$ on disjoint scenes.
+The benchmark site describes pairwise preferences. A correlation with MOS would
+require a separate source of per-image opinion scores. Benchmark evaluation is
+pending.

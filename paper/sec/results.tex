@@ -1,0 +1,24 @@
+\section{Results and Comparisons}
+\label{sec:results}
+All numbers are produced by notebook 06 from the result files of notebooks 03 to 05 and are measured on \emph{training} data with the official metric; they are not leaderboard scores. Methods are compared on the \NumCommonDatasets{} dataset(s) that all of them evaluated: \CommonDatasets{}.
+
+\input{tables/main_results}
+\input{tables/per_dataset_scores}
+
+\paragraph{Empirical Findings.}
+\input{generated_findings}
+
+\begin{figure}[t]
+\centering
+\IfFileExists{figures/fig_main_comparison.pdf}{\includegraphics[width=\linewidth]{figures/fig_main_comparison.pdf}}{\fbox{run notebook 06}}
+\caption{Mean mAA, clustering score and final score of all methods.}
+\label{fig:main}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\IfFileExists{figures/fig_matches_correct.png}{\includegraphics[width=\linewidth]{figures/fig_matches_correct.png}}{\fbox{run notebook 05, cell ``match visualisations''}}\\[2pt]
+\IfFileExists{figures/fig_matches_wrong.png}{\includegraphics[width=\linewidth]{figures/fig_matches_wrong.png}}{\fbox{run notebook 05, cell ``match visualisations''}}
+\caption{Top: a correct pair, inliers in green. Bottom: a pair from different scenes; red matches are rejected by the geometric filter.}
+\label{fig:matches}
+\end{figure}
