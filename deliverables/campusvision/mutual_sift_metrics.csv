@@ -1,0 +1,2 @@
+run,method,ratio,ransac_px,min_inliers,ari,outlier_precision,outlier_recall,outlier_f1
+inference,SIFT,0.75,2.0,15,0.8524264888251991,1.0,1.0,1.0

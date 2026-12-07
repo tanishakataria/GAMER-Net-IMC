@@ -41,3 +41,12 @@ Use [the course runbook](docs/CAMPUSVISION.md) for the SIFT/ORB baseline,
 controlled experiments, sparse reconstruction export and instructor-format CSV.
 The course evaluation uses cluster ARI and outlier precision, recall and F1.
 For public-data rehearsal and the proposed repetitive-pattern study, see [CampusVision public-data demo](docs/CAMPUSVISION_PUBLIC_DEMO.md).
+
+### Presentation and viva files
+
+- [PowerPoint presentation](deliverables/campusvision/CampusVision_Presentation.pptx)
+- [Public-data report](deliverables/campusvision/CampusVision_Public_Data_Report.pdf)
+- [Full demo ZIP](deliverables/campusvision/CampusVision_Public_Demo.zip)
+- [Viva speaking guide](deliverables/campusvision/CampusVision_Viva_Guide.md)
+
+On Windows, clone or download and extract this repository, install Python 3.11, then double-click [Run CampusVision Demo.bat](Run%20CampusVision%20Demo.bat) from the repository root. The first practice run uses the internet to get missing dependencies and the public sample photos. Later runs reuse them. Results open as `predictions.csv` and are saved under `.campusvision-demo/runs/`. Drop a folder of photos onto the launcher to use it as input. The demo ZIP contains the saved experiment outputs and the public image source manifest.

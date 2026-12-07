@@ -19,3 +19,4 @@ outputs/submissions/*
 *.pth
 *.pt
 *.safetensors
+.campusvision-demo/

@@ -1,0 +1,47 @@
+image_id,scene,is_outlier,capture_notes,transformation,source_member,source_url
+img_0001.jpg,OUTLIER,true,Public sample image,"Long edge at most 900px, JPEG",rocket.jpg,https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/rocket.jpg
+img_0002.jpg,OUTLIER,true,Public sample image,"Long edge at most 900px, JPEG",camera.png,https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/camera.png
+img_0003.jpg,OpenMVG Flat,false,Public sample image,"Long edge at most 900px, JPEG",R0010220.JPG,https://raw.githubusercontent.com/openMVG/Image_datasets/main/360_dataset/360_Flat/images/R0010220.JPG
+img_0004.jpg,OpenMVG Flat,false,Public sample image,"Long edge at most 900px, JPEG",R0010210.JPG,https://raw.githubusercontent.com/openMVG/Image_datasets/main/360_dataset/360_Flat/images/R0010210.JPG
+img_0005.jpg,Sceaux Castle,false,Public sample image,"Long edge at most 900px, JPEG",100_7103.JPG,https://raw.githubusercontent.com/openMVG/ImageDataset_SceauxCastle/master/images/100_7103.JPG
+img_0006.jpg,Palm Desert,false,Public sample image,"Long edge at most 900px, JPEG",DJI_0056.JPG,https://raw.githubusercontent.com/openMVG/Image_datasets/main/Drone/Palm_Desert_Micro/DJI_0056.JPG
+img_0007.jpg,Sceaux Castle,false,Public sample image,"Long edge at most 900px, JPEG",100_7102.JPG,https://raw.githubusercontent.com/openMVG/ImageDataset_SceauxCastle/master/images/100_7102.JPG
+img_0008.jpg,Palm Desert,false,Public sample image,"Long edge at most 900px, JPEG",DJI_0043.JPG,https://raw.githubusercontent.com/openMVG/Image_datasets/main/Drone/Palm_Desert_Micro/DJI_0043.JPG
+img_0009.jpg,OUTLIER,true,Public sample image,"Long edge at most 900px, JPEG",chelsea.png,https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/chelsea.png
+img_0010.jpg,OpenMVG Flat,false,Public sample image,"Long edge at most 900px, JPEG",R0010218.JPG,https://raw.githubusercontent.com/openMVG/Image_datasets/main/360_dataset/360_Flat/images/R0010218.JPG
+img_0011.jpg,Sceaux Castle,false,Public sample image,"Long edge at most 900px, JPEG",100_7109.JPG,https://raw.githubusercontent.com/openMVG/ImageDataset_SceauxCastle/master/images/100_7109.JPG
+img_0012.jpg,OUTLIER,true,Public sample image,"Long edge at most 900px, JPEG",brick.png,https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/brick.png
+img_0013.jpg,Sceaux Castle,false,Public sample image,"Long edge at most 900px, JPEG",100_7101.JPG,https://raw.githubusercontent.com/openMVG/ImageDataset_SceauxCastle/master/images/100_7101.JPG
+img_0014.jpg,OpenMVG Flat,false,Public sample image,"Long edge at most 900px, JPEG",R0010211.JPG,https://raw.githubusercontent.com/openMVG/Image_datasets/main/360_dataset/360_Flat/images/R0010211.JPG
+img_0015.jpg,Sceaux Castle,false,Public sample image,"Long edge at most 900px, JPEG",100_7100.JPG,https://raw.githubusercontent.com/openMVG/ImageDataset_SceauxCastle/master/images/100_7100.JPG
+img_0016.jpg,OpenMVG Flat,false,Public sample image,"Long edge at most 900px, JPEG",R0010213.JPG,https://raw.githubusercontent.com/openMVG/Image_datasets/main/360_dataset/360_Flat/images/R0010213.JPG
+img_0017.jpg,Palm Desert,false,Public sample image,"Long edge at most 900px, JPEG",DJI_0044.JPG,https://raw.githubusercontent.com/openMVG/Image_datasets/main/Drone/Palm_Desert_Micro/DJI_0044.JPG
+img_0018.jpg,OpenMVG Flat,false,Public sample image,"Long edge at most 900px, JPEG",R0010215.JPG,https://raw.githubusercontent.com/openMVG/Image_datasets/main/360_dataset/360_Flat/images/R0010215.JPG
+img_0019.jpg,Sceaux Castle,false,Public sample image,"Long edge at most 900px, JPEG",100_7105.JPG,https://raw.githubusercontent.com/openMVG/ImageDataset_SceauxCastle/master/images/100_7105.JPG
+img_0020.jpg,OpenMVG Flat,false,Public sample image,"Long edge at most 900px, JPEG",R0010212.JPG,https://raw.githubusercontent.com/openMVG/Image_datasets/main/360_dataset/360_Flat/images/R0010212.JPG
+img_0021.jpg,OpenMVG Flat,false,Public sample image,"Long edge at most 900px, JPEG",R0010219.JPG,https://raw.githubusercontent.com/openMVG/Image_datasets/main/360_dataset/360_Flat/images/R0010219.JPG
+img_0022.jpg,Palm Desert,false,Public sample image,"Long edge at most 900px, JPEG",DJI_0042.JPG,https://raw.githubusercontent.com/openMVG/Image_datasets/main/Drone/Palm_Desert_Micro/DJI_0042.JPG
+img_0023.jpg,OUTLIER,true,Public sample image,"Long edge at most 900px, JPEG",moon.png,https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/moon.png
+img_0024.jpg,Palm Desert,false,Public sample image,"Long edge at most 900px, JPEG",DJI_0046.JPG,https://raw.githubusercontent.com/openMVG/Image_datasets/main/Drone/Palm_Desert_Micro/DJI_0046.JPG
+img_0025.jpg,Palm Desert,false,Public sample image,"Long edge at most 900px, JPEG",DJI_0051.JPG,https://raw.githubusercontent.com/openMVG/Image_datasets/main/Drone/Palm_Desert_Micro/DJI_0051.JPG
+img_0026.jpg,Palm Desert,false,Public sample image,"Long edge at most 900px, JPEG",DJI_0054.JPG,https://raw.githubusercontent.com/openMVG/Image_datasets/main/Drone/Palm_Desert_Micro/DJI_0054.JPG
+img_0027.jpg,OUTLIER,true,Public sample image,"Long edge at most 900px, JPEG",astronaut.png,https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/astronaut.png
+img_0028.jpg,Sceaux Castle,false,Public sample image,"Long edge at most 900px, JPEG",100_7110.JPG,https://raw.githubusercontent.com/openMVG/ImageDataset_SceauxCastle/master/images/100_7110.JPG
+img_0029.jpg,Palm Desert,false,Public sample image,"Long edge at most 900px, JPEG",DJI_0047.JPG,https://raw.githubusercontent.com/openMVG/Image_datasets/main/Drone/Palm_Desert_Micro/DJI_0047.JPG
+img_0030.jpg,Palm Desert,false,Public sample image,"Long edge at most 900px, JPEG",DJI_0053.JPG,https://raw.githubusercontent.com/openMVG/Image_datasets/main/Drone/Palm_Desert_Micro/DJI_0053.JPG
+img_0031.jpg,Sceaux Castle,false,Public sample image,"Long edge at most 900px, JPEG",100_7108.JPG,https://raw.githubusercontent.com/openMVG/ImageDataset_SceauxCastle/master/images/100_7108.JPG
+img_0032.jpg,Sceaux Castle,false,Public sample image,"Long edge at most 900px, JPEG",100_7107.JPG,https://raw.githubusercontent.com/openMVG/ImageDataset_SceauxCastle/master/images/100_7107.JPG
+img_0033.jpg,OpenMVG Flat,false,Public sample image,"Long edge at most 900px, JPEG",R0010217.JPG,https://raw.githubusercontent.com/openMVG/Image_datasets/main/360_dataset/360_Flat/images/R0010217.JPG
+img_0034.jpg,Palm Desert,false,Public sample image,"Long edge at most 900px, JPEG",DJI_0045.JPG,https://raw.githubusercontent.com/openMVG/Image_datasets/main/Drone/Palm_Desert_Micro/DJI_0045.JPG
+img_0035.jpg,Palm Desert,false,Public sample image,"Long edge at most 900px, JPEG",DJI_0050.JPG,https://raw.githubusercontent.com/openMVG/Image_datasets/main/Drone/Palm_Desert_Micro/DJI_0050.JPG
+img_0036.jpg,OUTLIER,true,Public sample image,"Long edge at most 900px, JPEG",horse.png,https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/horse.png
+img_0037.jpg,Palm Desert,false,Public sample image,"Long edge at most 900px, JPEG",DJI_0049.JPG,https://raw.githubusercontent.com/openMVG/Image_datasets/main/Drone/Palm_Desert_Micro/DJI_0049.JPG
+img_0038.jpg,Sceaux Castle,false,Public sample image,"Long edge at most 900px, JPEG",100_7104.JPG,https://raw.githubusercontent.com/openMVG/ImageDataset_SceauxCastle/master/images/100_7104.JPG
+img_0039.jpg,OUTLIER,true,Public sample image,"Long edge at most 900px, JPEG",gravel.png,https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/gravel.png
+img_0040.jpg,OUTLIER,true,Public sample image,"Long edge at most 900px, JPEG",coins.png,https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/coins.png
+img_0041.jpg,OUTLIER,true,Public sample image,"Long edge at most 900px, JPEG",grass.png,https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/grass.png
+img_0042.jpg,OUTLIER,true,Public sample image,"Long edge at most 900px, JPEG",clock_motion.png,https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/clock_motion.png
+img_0043.jpg,Palm Desert,false,Public sample image,"Long edge at most 900px, JPEG",DJI_0055.JPG,https://raw.githubusercontent.com/openMVG/Image_datasets/main/Drone/Palm_Desert_Micro/DJI_0055.JPG
+img_0044.jpg,OpenMVG Flat,false,Public sample image,"Long edge at most 900px, JPEG",R0010216.JPG,https://raw.githubusercontent.com/openMVG/Image_datasets/main/360_dataset/360_Flat/images/R0010216.JPG
+img_0045.jpg,OpenMVG Flat,false,Public sample image,"Long edge at most 900px, JPEG",R0010214.JPG,https://raw.githubusercontent.com/openMVG/Image_datasets/main/360_dataset/360_Flat/images/R0010214.JPG
+img_0046.jpg,Sceaux Castle,false,Public sample image,"Long edge at most 900px, JPEG",100_7106.JPG,https://raw.githubusercontent.com/openMVG/ImageDataset_SceauxCastle/master/images/100_7106.JPG
