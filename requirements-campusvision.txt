@@ -5,3 +5,4 @@ networkx>=3.2,<4
 matplotlib>=3.8,<4
 pandas>=2,<4
 pycolmap==3.13.0
+Pillow>=10,<13

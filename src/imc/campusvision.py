@@ -81,6 +81,12 @@ def get_matches(matcher, descriptors_a, descriptors_b, ratio):
     return [a for a, _ in neighbors], [a for a, b in neighbors if a.distance < ratio * b.distance]
 
 
+def mutual_matches(matcher, descriptors_a, descriptors_b, ratio, forward):
+    _, reverse = get_matches(matcher, descriptors_b, descriptors_a, ratio)
+    reverse_indices = {(match.trainIdx, match.queryIdx) for match in reverse}
+    return [match for match in forward if (match.queryIdx, match.trainIdx) in reverse_indices]
+
+
 def verify_pair(key_a, key_b, matches, threshold):
     if len(matches) < 4:
         empty = np.zeros(len(matches), dtype=bool)
@@ -133,7 +139,8 @@ def draw_pair(folder, images, features, pair, matches, label):
     save_image(folder / f"{label}.jpg", graphic)
 
 
-def run(images, method, ratio, threshold, min_inliers, output, labels=None, evidence=False):
+def run(images, method, ratio, threshold, min_inliers, output, labels=None, evidence=False,
+        mutual=False):
     output.mkdir()
     features = extract(images, method)
     matcher = cv2.BFMatcher(cv2.NORM_L2 if method == "SIFT" else cv2.NORM_HAMMING)
@@ -142,6 +149,8 @@ def run(images, method, ratio, threshold, min_inliers, output, labels=None, evid
     matched_indices, pair_rows, examples = {}, [], {}
     for a, b in itertools.combinations(images, 2):
         raw, filtered = get_matches(matcher, features[a][1], features[b][1], ratio)
+        if mutual:
+            filtered = mutual_matches(matcher, features[a][1], features[b][1], ratio, filtered)
         fundamental, homography = verify_pair(features[a][0], features[b][0], filtered, threshold)
         verified = [m for m, valid in zip(filtered, fundamental) if valid]
         weight = len(verified)
@@ -190,6 +199,22 @@ def run(images, method, ratio, threshold, min_inliers, output, labels=None, evid
     return features, matched_indices, predictions
 
 
+def plot_reconstruction(points, centers, path):
+    low, high = np.percentile(points, (1, 99), axis=0)
+    inside = np.all((points >= low) & (points <= high), axis=1)
+    visible = points[inside] if np.any(inside) else points
+    fig = plt.figure(figsize=(9, 7))
+    ax = fig.add_subplot(projection="3d")
+    ax.scatter(*visible[::max(1, len(visible) // 10000)].T, s=4, alpha=0.32, label="Sparse points")
+    ax.scatter(*centers.T, s=38, color="#E66C17", label="Registered camera centers")
+    ranges = np.ptp(np.concatenate((visible, centers)), axis=0)
+    ax.set_box_aspect(np.maximum(ranges, ranges.max() * .15))
+    ax.set(xlabel="X", ylabel="Y", zlabel="Z")
+    ax.legend()
+    fig.savefig(path, dpi=160, bbox_inches="tight")
+    plt.close(fig)
+
+
 def reconstruct(folder, features, matches, names, output, min_inliers):
     if len(names) < 10:
         raise ValueError("Select at least 10 overlapping inputs for reconstruction")
@@ -207,13 +232,7 @@ def reconstruct(folder, features, matches, names, output, min_inliers):
     centers = np.asarray([image.cam_from_world().inverse().translation for image in registered])
     points = np.asarray([point.xyz for point in model.points3D.values()])
     errors = np.asarray([point.error for point in model.points3D.values()])
-    fig = plt.figure(figsize=(9, 7))
-    ax = fig.add_subplot(projection="3d")
-    ax.scatter(*points[::max(1, len(points)//10000)].T, s=2, alpha=0.22, label="Sparse points")
-    ax.scatter(*centers.T, s=30, color="#E66C17", label="Registered camera centers")
-    ax.legend()
-    fig.savefig(output / "cameras_and_points.png", dpi=160, bbox_inches="tight")
-    plt.close(fig)
+    plot_reconstruction(points, centers, output / "cameras_and_points.png")
     summary = {"input_images": len(names), "registered_images": len(registered),
                "points_3d": len(points), "point_error_mean_px": float(errors.mean()),
                "point_error_median_px": float(np.median(errors)),
@@ -230,9 +249,16 @@ def main():
     parser.add_argument("output", type=Path, help="New directory for run outputs")
     parser.add_argument("--manifest", type=Path, help="Development labels only")
     parser.add_argument("--method", choices=("SIFT", "ORB"), default="SIFT")
+    parser.add_argument("--ratio", type=float, default=.75, help="Lowe ratio for a single run")
+    parser.add_argument("--ransac-px", type=float, default=2., help="Geometry tolerance for a single run")
+    parser.add_argument("--min-inliers", type=int, default=15, help="Minimum graph-edge inliers for a single run")
+    parser.add_argument("--mutual", action="store_true", help="Require the ratio test in both directions")
     parser.add_argument("--experiments", action="store_true")
     parser.add_argument("--reconstruct-scene", help="Scene label from the approved development manifest")
     args = parser.parse_args()
+    if not (0 < args.ratio < 1 and 0 < args.ransac_px < float("inf") and args.min_inliers >= 8):
+        parser.error("Use a ratio between 0 and 1, a finite positive RANSAC tolerance, and at least 8 inliers")
+    cv2.setNumThreads(4)
     if (args.experiments or args.reconstruct_scene) and not args.manifest:
         parser.error("Experiments and reconstruction scene selection require development labels")
     names = list_images(args.images)
@@ -250,13 +276,16 @@ def main():
         ("ransac_3px", "SIFT", .75, 3., 15),
         ("min_inliers_25", "SIFT", .75, 2., 25),
     ]
-    configs = controls if args.experiments else [("inference", args.method, .75, 2., 15)]
+    configs = controls if args.experiments else [
+        ("inference", args.method, args.ratio, args.ransac_px, args.min_inliers)
+    ]
     result_rows = []
     reconstruction_inputs = None
     for name, method, ratio, threshold, minimum in configs:
         print(f"Running {name} on {len(names)} images", flush=True)
         features, matches, predictions = run(images, method, ratio, threshold, minimum, args.output / name,
-                                             labels, evidence=name in {"sift_baseline", "orb_baseline", "inference"})
+                                             labels, evidence=name in {"sift_baseline", "orb_baseline", "inference"},
+                                             mutual=args.mutual)
         if labels:
             result_rows.append(dict(run=name, method=method, ratio=ratio, ransac_px=threshold,
                                     min_inliers=minimum, **metrics_for(labels, predictions)))

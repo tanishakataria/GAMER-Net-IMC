@@ -40,3 +40,4 @@ The optional NVS-NAR-IQA experiment is described in the LaTeX source. The archiv
 Use [the course runbook](docs/CAMPUSVISION.md) for the SIFT/ORB baseline,
 controlled experiments, sparse reconstruction export and instructor-format CSV.
 The course evaluation uses cluster ARI and outlier precision, recall and F1.
+For public-data rehearsal and the proposed repetitive-pattern study, see [CampusVision public-data demo](docs/CAMPUSVISION_PUBLIC_DEMO.md).

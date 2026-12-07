@@ -59,3 +59,5 @@ At the viva, show keypoint and match overlays, the scene graph, and the sparse r
 Update the report with group number, assigned track, hypothesis, capture and labeling protocol, development results, reconstruction evidence and individual contributions. Use the existing GAMER-Net report as background for the learned baseline. Acknowledge sources and explain any AI assistance permitted by the instructor, including assistance with code and the AI-generated presentation illustration. Record each student's actual contribution.
 
 Bundle the report PDF, README, dependencies, source/notebooks, approved data or storage link, manifest, experiment outputs and reconstruction evidence as CVProject_Group_XX.zip with your assigned number. Submit through the instructor's announced channel.
+
+For a public-data rehearsal, see [CampusVision public-data demo](CAMPUSVISION_PUBLIC_DEMO.md).
