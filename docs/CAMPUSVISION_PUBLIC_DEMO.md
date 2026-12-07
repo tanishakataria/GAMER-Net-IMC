@@ -9,18 +9,18 @@ Use Python 3.11 and run from the directory containing this README and the source
 ```powershell
 python -m pip install -r requirements-campusvision.txt
 $env:PYTHONPATH = (Resolve-Path src).Path
-python scripts/prepare_campusvision_public.py public-downloads development --download
-python -m imc.campusvision development/images results --manifest development/dataset_manifest.csv --experiments --reconstruct-scene "Sceaux Castle"
-python -m imc.campusvision development/images mutual-results --manifest development/dataset_manifest.csv --mutual
-python scripts/campusvision_motif_test.py public-downloads/outliers motif-results
+python scripts/prepare_campusvision_public.py public-downloads rerun-development --download
+python -m imc.campusvision rerun-development/images rerun-results --manifest rerun-development/dataset_manifest.csv --experiments --reconstruct-scene "Sceaux Castle"
+python -m imc.campusvision rerun-development/images rerun-mutual --manifest rerun-development/dataset_manifest.csv --mutual
+python scripts/campusvision_motif_test.py public-downloads/outliers rerun-motif
 ```
 
 The source photos come from [Sceaux Castle](https://github.com/openMVG/ImageDataset_SceauxCastle), [OpenMVG image samples](https://github.com/openMVG/Image_datasets), and [scikit-image examples](https://github.com/scikit-image/scikit-image/tree/v0.25.2/skimage/data). Preparation writes 46 resized photos with neutral filenames and a manifest linking each image to its original file. The three target scenes contain 11, 13 and 11 views, alongside 11 unrelated photos. The optional `--pilot` flag prepares only the 11 Sceaux Castle views and 11 outliers. The full public study uses 13 named Palm Desert files because two downloads were incomplete during development. The OpenMVG Flat files are spherical panoramas, which makes them a difficult fit for pinhole geometry. The sources and sample sizes differ from the course's group capture protocol. The package carries the manifest, retrieval script and results. Download the original photos from their source repositories.
 
-For a quick rehearsal, use the pilot data and run without labels. Replace `development/images` with the instructor's folder on the day. Choose a new output directory for each run.
+For a quick rehearsal, prepare the photos with `--pilot` and run without labels. Replace `rerun-development/images` with the instructor's folder on the day. Choose a new output directory for each run.
 
 ```powershell
-python -m imc.campusvision development/images live-demo --method SIFT --mutual
+python -m imc.campusvision rerun-development/images live-demo --method SIFT --mutual
 Import-Csv live-demo/inference/predictions.csv | Group-Object predicted_scene
 ```
 
