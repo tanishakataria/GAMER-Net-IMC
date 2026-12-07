@@ -34,3 +34,9 @@ Notebook 04 adapts the [2025 ninth-place solution](https://www.kaggle.com/compet
 A stronger reference for a separate follow-up experiment is the [2025 winning MASt3R/VGGT pipeline](https://github.com/ns-rokuyon/kaggle-image-matching-challenge-2025/blob/main/REPORT.md). Its score cannot be transferred to a GAMER-Net configuration without running the full evaluation.
 
 The optional NVS-NAR-IQA experiment is described in the LaTeX source. The archive did not contain the benchmark measurements required to substantiate the earlier correlation table.
+
+## CampusVision AI-4002
+
+Use [the course runbook](docs/CAMPUSVISION.md) for the SIFT/ORB baseline,
+controlled experiments, sparse reconstruction export and instructor-format CSV.
+The course evaluation uses cluster ARI and outlier precision, recall and F1.
