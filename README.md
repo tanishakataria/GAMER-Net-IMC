@@ -45,7 +45,7 @@ For public-data rehearsal and the proposed repetitive-pattern study, see [Campus
 ### Presentation and viva files
 
 - [PowerPoint presentation](deliverables/campusvision/CampusVision_Presentation.pptx)
-- [Public-data report](deliverables/campusvision/CampusVision_Public_Data_Report.pdf)
+- [CampusVision report in IEEE conference format](deliverables/campusvision/CampusVision_Public_Data_Report.pdf) ([LaTeX source](deliverables/campusvision/ieee-source))
 - [Full demo ZIP](deliverables/campusvision/CampusVision_Public_Demo.zip)
 - [Viva speaking guide](deliverables/campusvision/CampusVision_Viva_Guide.md)
 

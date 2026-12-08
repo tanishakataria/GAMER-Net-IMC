@@ -1,0 +1,125 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx,amsmath,booktabs,url}
+\graphicspath{{figures/}}
+\title{CampusVision: Image Matching, Scene Grouping, and Sparse 3D Reconstruction}
+\author{\IEEEauthorblockN{Tanisha and Dania Khan}
+\IEEEauthorblockA{AI-4002 Computer Vision\\FAST-NUCES, Karachi}}
+\begin{document}
+\maketitle
+\begin{abstract}
+CampusVision matches local features, verifies pairwise geometry, groups mixed photos, detects outliers, and reconstructs a scene using COLMAP. On 46 public development images, bidirectional SIFT achieved a scene adjusted Rand index of 0.852 and outlier F1 of 1.000. Palm Desert still split into two clusters. At the highest repetition level in a controlled motif test, bidirectional matching reduced false links from 15 to 8 out of 15 unrelated pairs. COLMAP registered all 11 Sceaux Castle views and produced 1,890 sparse points at mean point reprojection error of 0.297 pixels.
+\end{abstract}
+\begin{IEEEkeywords}
+SIFT, ORB, RANSAC, scene clustering, structure from motion
+\end{IEEEkeywords}
+\section{Introduction}
+A reconstruction system needs to determine which images show the same scene before estimating camera positions. Repeating structures such as windows and tiles can yield similar local descriptors across distinct locations. The proposed research track is repetitive patterns. We test whether repeating a shared motif increases false image links and whether matching descriptors in both directions reduces those errors. The earlier GAMER-Net Kaggle entry motivated the problem. The results below use CampusVision public development data.
+
+\section{Related Work}
+SIFT describes a feature's local gradient structure \cite{lowe}. ORB produces binary descriptors that can be compared with Hamming distance \cite{orb}. Both are evaluated with a common protocol. RANSAC estimates geometric models from noisy correspondence sets \cite{ransac}. The system uses Louvain to group views by the verified edges between them \cite{louvain}, then estimates camera positions and sparse 3D points with COLMAP \cite{colmap}.
+
+\section{Dataset and Metrics}
+The data contain 11 Sceaux Castle views, 11 OpenMVG Flat panoramas, 13 Palm Desert drone views, and 11 unrelated scikit-image samples \cite{sceaux,openmvg,ski}. The manifest records image IDs, scene labels and original sources. Preparation caps the long edge at 900 pixels and shuffles filenames with seed 14. The indoor panorama projection differs from the pinhole camera model implicit in conventional two-view geometry. The course group number, assigned track, approved group-captured photos and hidden benchmark remain pending.
+
+Adjusted Rand index (ARI) measures scene grouping on genuine images. A rejected genuine image counts as a singleton. Outlier metrics use unrelated images as the positive class. Reference labels are used to compute metrics and select the Sceaux Castle reconstruction subset. The grouping pipeline infers scene membership from the image pairs.
+
+\section{Method}
+\subsection{Local feature matching}
+OpenCV extracts at most 2,200 SIFT or ORB features per image. Brute-force matching finds the closest two descriptors in each pair using Euclidean distance for SIFT and Hamming distance for ORB. The Lowe test accepts the nearest descriptor when its distance $d_1$ satisfies $d_1<0.75d_2$, with $d_2$ the second-nearest distance. Bidirectional SIFT checks that both directions select the same correspondence and pass the ratio test.
+
+\subsection{Geometric verification}
+We fit homography and fundamental-matrix models to the candidates. Homography describes planar correspondence or pure rotation. The fundamental matrix constrains candidate matches by $\mathbf{x}'^{\mathsf{T}}F\mathbf{x}=0$. For graphs, the algorithm uses fundamental inliers with a baseline tolerance of 2 pixels. The homography overlays provide a comparison for planar cases. Figure~\ref{fig:match} shows the same pair before and after verification.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{raw.jpg}\\[2pt]
+\includegraphics[width=\columnwidth]{verified.jpg}
+\caption{Raw correspondences (top) and fundamental-matrix inliers (bottom) for the same pair.}
+\label{fig:match}
+\end{figure}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{unrelated.jpg}
+\caption{Ratio-filtered candidate matches between unrelated images. Local texture can produce plausible descriptor matches.}
+\end{figure}
+
+\subsection{Scene graph and reconstruction}
+Images form nodes. An edge requires at least 15 fundamental inliers and a 20\% inlier fraction. Its weight is $\log(1+n)$ for $n$ inliers. Louvain partitions the graph. Unsupported photos and groups smaller than three are rejected. Inference exports one prediction per supported input image with fields \texttt{image\_id} and \texttt{predicted\_scene}. PyCOLMAP uses the selected Sceaux Castle keypoints and verified correspondences for incremental mapping and bundle adjustment. The exported model uses arbitrary reconstruction scale.
+
+\section{Experiments}
+\subsection{Detector and threshold comparisons}
+Table~\ref{tab:results} shows six runs on identical data. A relaxed ratio test admitted more ambiguous candidates and reduced performance. Raising geometric tolerance to 3 pixels had no effect at the reported precision. Requiring 25 inliers raised outlier F1 to 0.625. Bidirectional SIFT rejected all 11 outliers, but the 13 Palm Desert views still fell into groups of nine and four. The scene graph visualizes both predictions and rejections.
+
+\begin{table*}[t]
+\centering
+\caption{Controlled experiments on the same 46 public development images}
+\label{tab:results}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Configuration & Ratio & RANSAC (px) & Min. inliers & ARI & Precision & Recall & F1 \\
+\midrule
+SIFT baseline & 0.75 & 2 & 15 & 0.826 & 1.000 & 0.273 & 0.429 \\
+ORB baseline & 0.75 & 2 & 15 & 0.852 & 1.000 & 0.273 & 0.429 \\
+Relaxed ratio & 0.80 & 2 & 15 & 0.673 & 0.000 & 0.000 & 0.000 \\
+Increased RANSAC tolerance & 0.75 & 3 & 15 & 0.826 & 1.000 & 0.273 & 0.429 \\
+Stricter edge threshold & 0.75 & 2 & 25 & 0.852 & 1.000 & 0.455 & 0.625 \\
+Bidirectional SIFT & 0.75 & 2 & 15 & 0.852 & 1.000 & 1.000 & 1.000 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.90\columnwidth]{graph.png}
+\caption{Bidirectional SIFT scene graph. Gray nodes are rejected images.}
+\end{figure}
+
+\subsection{Repetitive-pattern stress test}
+Six unrelated photos were resized to $640\times480$ pixels. We inserted an identical $56\times56$ patch zero, four or sixteen times per image and used a small offset per image. Each setting tested the same 15 unrelated pairs. The number of false links increased with repetition. Bidirectional SIFT reduced false links at every level, with eight false accepted pairs remaining at sixteen copies. Copy count and patch coverage vary together. The pasted motif is a controlled proxy for real architectural repetition.
+
+\begin{table}[t]
+\centering
+\caption{False links among 15 unrelated pairs per condition}
+\begin{tabular}{rrr}
+\toprule
+Copies & One-way SIFT & Bidirectional SIFT \\
+\midrule
+0 & 1 & 0 \\
+4 & 10 & 6 \\
+16 & 15 & 8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{motif.jpg}
+\caption{Pair from the sixteen-copy motif condition.}
+\end{figure}
+
+\section{Sparse 3D Reconstruction}
+COLMAP registered 11 of 11 Sceaux Castle views and triangulated 1,890 sparse points. The mean, median and 90th percentile point reprojection errors were 0.297, 0.187 and 0.606 pixels, respectively. These errors describe consistency in the fitted image projections. Metric pose and surface accuracy require independent references. Figure~\ref{fig:sfm} shows the resulting cloud and camera positions.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.80\columnwidth]{reconstruction.png}
+\caption{Sparse points and registered camera centers. The view omits extreme points for readability. The PLY contains the full model.}
+\label{fig:sfm}
+\end{figure}
+
+\section{Limitations and Conclusion}
+Bidirectional matching improved outlier F1 on the public collection while preserving the best baseline ARI. Remaining failures include fragmentation of the drone scene and false links from repeated motifs. An extension could test three-view consistency and spatial coverage on real repeated facades. The dataset is limited to three public scene types. The instructor-approved captures and hidden evaluation are pending.
+
+The demo archive provides the manifest, source, experiment CSVs, matching overlays, graph and sparse model. The project team is Tanisha and Dania Khan. Individual contribution details remain to be confirmed by the authors. OpenAI Codex assisted with implementation, experiment execution, analysis and preparation of the report and presentation.
+
+\begin{thebibliography}{00}
+\bibitem{lowe} D. G. Lowe, Distinctive image features from scale-invariant keypoints, \emph{Int. J. Comput. Vis.}, 2004.
+\bibitem{orb} E. Rublee et al., ORB: An efficient alternative to SIFT or SURF, in \emph{Proc. ICCV}, 2011.
+\bibitem{ransac} M. A. Fischler and R. C. Bolles, Random sample consensus, \emph{Commun. ACM}, 1981.
+\bibitem{louvain} V. D. Blondel et al., Fast unfolding of communities in large networks, \emph{J. Stat. Mech.}, 2008.
+\bibitem{colmap} J. L. Sch\"onberger and J.-M. Frahm, Structure-from-motion revisited, in \emph{Proc. CVPR}, 2016.
+\bibitem{sceaux} P. Moulon, OpenMVG Sceaux Castle image dataset, 2012. \url{https://github.com/openMVG/ImageDataset_SceauxCastle}.
+\bibitem{openmvg} OpenMVG, Image datasets. \url{https://github.com/openMVG/Image_datasets}.
+\bibitem{ski} scikit-image, Sample images, v0.25.2. \url{https://github.com/scikit-image/scikit-image/tree/v0.25.2/skimage/data}.
+\end{thebibliography}
+\end{document}
