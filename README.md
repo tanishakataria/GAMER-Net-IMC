@@ -22,6 +22,8 @@ All reported scores are on training data with the official scorer; none is a lea
 
 ## Reproducing the Kaggle comparison
 
+[GAMER-Net IMC 2025 presentation](deliverables/GAMER-Net%20IMC%202025%20Presentation.pptx)
+
 Use [Image Matching Challenge 2025 Ongoing](https://www.kaggle.com/competitions/image-matching-challenge-2025-ongoing/data), the dataset named in the course links for the CVPR 2026 workshop project. The official metric averages per-dataset harmonic means of camera-center mAA and clustering precision. See the [evaluation rules](https://www.kaggle.com/competitions/image-matching-challenge-2025-ongoing/overview/evaluation).
 
 Notebook 04 adapts the [2025 ninth-place solution](https://www.kaggle.com/competitions/image-matching-challenge-2025/writeups/ymg-aq-9th-place-solution-dinov2-optimized-filteri). In the supplied training logs, E5 scored 32.21 on ETs and stairs versus 25.92 for the plain baseline and 23.40 for notebook 04. E5 averaged 51.32 on the four-dataset run versus 43.34 for E1 in that same run. The roughly 25.9 Kaggle leaderboard score was reported separately. The older notebook 06 output contains figures from a different baseline and reproduction run.
